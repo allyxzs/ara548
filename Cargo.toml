@@ -1,0 +1,18 @@
+[package]
+name = "ara548"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 548 Segundo Cérebro — mapa local de notas ligadas por barbante, sem rede e sem crates externas"
+license = "MIT"
+
+[lib]
+name = "ara548"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara548"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
