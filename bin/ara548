@@ -1,0 +1,9 @@
+#!/bin/sh
+# Lançador do ARA 548: usa o binário release já compilado; compila se faltar.
+set -e
+RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
+BIN="$RAIZ/target/release/ara548"
+if [ ! -x "$BIN" ]; then
+  (cd "$RAIZ" && cargo build --release --quiet)
+fi
+exec "$BIN" "$@"
